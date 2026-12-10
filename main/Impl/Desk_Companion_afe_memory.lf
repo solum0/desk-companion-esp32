@@ -1,0 +1,11 @@
+# ESP-SR 2.5.4 的 AFE 接口会引用 NSNet3，连带链接大块静态权重/查找表。
+# 这些 BSS 仅由算法任务访问；ISR/DMA 和其它组件的 BSS 不迁移。
+[scheme: desk_afe_psram]
+entries:
+    bss -> extern_ram
+
+[mapping: desk_afe_nsnet3_memory]
+archive: libnsnet3.a
+entries:
+    if SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY:
+        * (desk_afe_psram)

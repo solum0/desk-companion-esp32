@@ -1,0 +1,2 @@
+# ESP32-S2 无原生蓝牙，不支持本工程的 BLE 配网。
+CONFIG_PROJECT_WS2812_GPIO=18

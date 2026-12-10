@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>设备绑定 · 智控台</title><link rel="stylesheet" href="lights.css"><script defer src="lights.js"></script></head>
+<body><header><a href="/">← 智控台</a><span>设备绑定</span><a href="/music-library/">音乐库</a></header>
+<main><h1>让小智控制你的灯</h1><p class="lead">将 ESP32-C3 灯光绑定到小智设备，说“开灯”或“关灯”即可控制。</p>
+<div id="status" role="status" aria-live="polite">正在读取设备…</div>
+<section><h2>选择小智设备</h2><div class="row"><label for="speaker">语音控制设备</label><select id="speaker" aria-label="小智设备"></select><button id="refresh" type="button">刷新</button></div></section>
+<section><h2>已绑定的灯光</h2><div id="lights"></div></section>
+<section><h2>绑定新灯光</h2><form id="bind-form"><label>灯光 MAC<input id="mac" required placeholder="02:00:00:00:00:02" maxlength="17" autocomplete="off"></label><label>灯光名称<input id="name" required value="灯" maxlength="32"></label><label>绑定码<input id="claim" required type="password" autocomplete="off" maxlength="128"></label><p class="hint">绑定码来自设备的 USB 配置记录。MAC 用于识别设备，绑定码用于确认设备归属。设备已配置后才能绑定。</p><button id="bind" type="submit">绑定灯光</button></form></section>
+<p class="hint">已绑定一盏灯时可直接说“开灯”“关灯”；绑定多盏灯时请带上名称，例如“打开卧室灯”。网页按钮和语音控制均等待设备执行回执。</p>
+</main></body></html>

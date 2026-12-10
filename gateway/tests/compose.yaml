@@ -1,0 +1,33 @@
+name: xiaozhi-hybrid-check
+services:
+  gateway:
+    build: ..
+    image: xiaozhi-hybrid-check-gateway
+    environment:
+      PUBLIC_ORIGIN: https://fixture.test:9443
+      PUBLIC_MQTT: mqtts://fixture.test:8884
+      OTA_UPSTREAM: http://fixture:8081/ota
+      WS_UPSTREAM: ws://fixture:8081/ws
+      GATEWAY_INTERNAL_SECRET: ${GATEWAY_INTERNAL_SECRET:?required}
+      GATEWAY_SERVICE_PASSWORD: ${GATEWAY_SERVICE_PASSWORD:?required}
+    volumes:
+      - .:/tests:ro
+    networks: [bridge]
+  broker:
+    extends:
+      file: ../compose.yaml
+      service: broker
+    restart: "no"
+    mem_limit: 512m
+  fixture:
+    image: xiaozhi-hybrid-check-gateway
+    command: [python, /tests/fixture.py]
+    volumes:
+      - .:/tests:ro
+    networks: [bridge]
+  # 所有入口仅在 Docker 测试网络中，宿主机不映射端口。
+networks:
+  bridge:
+    name: xiaozhi-hybrid-check-default
+volumes:
+  broker-data:

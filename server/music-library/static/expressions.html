@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>表情管理 · 智控台</title><link rel="stylesheet" href="expressions.css"><script defer src="expressions.js"></script></head>
+<body>
+<header><a class="brand" href="/">◉ 智控台</a><nav><a href="/">智能体管理</a><a href="/music-library/">音乐库</a><a href="/music-library/monitor.html">相机监控</a><a class="active" href="expressions.html" aria-current="page">表情管理</a></nav></header>
+<main>
+<div class="heading"><div><p class="eyebrow">聊天的另一种表达</p><h1>表情管理</h1><p class="lead">选择聊天心情，设置设备在不同语音阶段的表情。</p></div><button id="refresh" type="button">刷新配置</button></div>
+<p id="status" role="status" aria-live="polite">正在读取配置…</p>
+<form id="config-form" hidden>
+<div class="workspace"><section class="preview-panel"><span class="tag">设备预览 · 128 px</span><div class="screen"><img id="preview" width="128" height="128" alt="当前表情预览"><span id="phase-label">Ready</span></div><label for="preview-phase">预览阶段</label><select id="preview-phase"><option value="default">准备就绪</option><option value="listening">聆听</option><option value="thinking">思考</option><option value="speaking">说话</option></select><p class="hint">表情方向沿用设备的 LVGL 界面方向。触摸屏幕任意位置，即可返回普通界面。</p></section>
+<section><div class="section-heading"><h2>显示与阶段</h2><span class="tag">全局配置</span></div><p class="hint">由管理员管理，应用于所有角色及设备。</p><label class="check"><input id="enabled" type="checkbox">启用聊天表情</label><label class="check"><input id="auto_ready" type="checkbox">语音识别准备就绪后自动显示</label><label class="check"><input id="rearm_on_wake" type="checkbox">触摸返回后，下次语音唤醒恢复表情</label><p class="hint">关闭自动显示后，首次语音唤醒才显示。关闭唤醒恢复后，触摸返回会保持普通界面，直到设备重启。</p><div class="fields"><label>默认 / 准备就绪<select id="default"></select></label><label>聆听<select id="listening"></select></label><label>思考<select id="thinking"></select></label><label>说话<select id="speaking"></select></label></div><p class="hint">“跟随后端心情”根据回复内容自动切换；选择具体表情则始终显示该表情。</p></section></div>
+<section><div class="section-heading"><div><h2>允许的聊天心情</h2><p class="hint">后端识别到未勾选的心情时，使用默认表情。至少选择一种。</p></div><div class="actions"><button id="all" type="button">全选</button><button id="only-default" type="button">仅默认</button></div></div><div id="gallery" class="gallery"></div><p class="hint">当前管理设备已有的 21 种彩色 Noto Emoji。新增图片需要更新设备表情资源。</p></section>
+<div class="save-bar"><div><strong id="summary">配置未修改</strong><p class="hint">保存后立即同步在线设备；离线设备下次连接时同步。</p></div><button id="save" class="primary" type="submit">保存并同步</button></div>
+</form>
+<section id="device-panel" hidden><div class="section-heading"><h2>设备同步状态</h2><span id="revision" class="tag"></span></div><div id="devices"></div><p class="hint">“已确认”表示设备已经应用配置。旧版固件需升级后才能接收网页设置。</p></section>
+</main>
+</body></html>

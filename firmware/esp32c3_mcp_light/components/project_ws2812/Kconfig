@@ -1,0 +1,14 @@
+menu "WS2812 component"
+    config PROJECT_WS2812_GPIO
+        int "WS2812 data GPIO"
+        range 0 48
+        default 8
+    config PROJECT_WS2812_COUNT
+        int "Number of WS2812 LEDs"
+        range 1 256
+        default 1
+    config PROJECT_WS2812_USE_RMT
+        bool "Use RMT backend (otherwise SPI2)"
+        depends on SOC_RMT_SUPPORTED
+        default y
+endmenu

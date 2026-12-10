@@ -1,0 +1,22 @@
+# 放入既有 HTTPS server 块；代理需能解析同网络的 gateway 和 music-library。
+location ^~ /music-library/ {
+    client_max_body_size 51m;
+    proxy_pass http://music-library:8090;
+    proxy_set_header Host $http_host;
+}
+
+location ~ ^/(lights|firmware|expressions)/api/ {
+    client_max_body_size 16m;
+    proxy_pass http://gateway:8080;
+    proxy_set_header Host $http_host;
+}
+
+location ^~ /monitor/api/ {
+    proxy_pass http://gateway:8080;
+    proxy_set_header Host $http_host;
+    proxy_http_version 1.1;
+    proxy_set_header Upgrade $http_upgrade;
+    proxy_set_header Connection "upgrade";
+    proxy_read_timeout 90s;
+    proxy_buffering off;
+}

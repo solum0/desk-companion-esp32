@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>相机监控 · 智控台</title>
+  <link rel="stylesheet" href="/music-library/monitor.css?v=5">
+  <script defer src="/music-library/monitor.js?v=6"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/#/home"><span class="brand-mark">智</span> 智控台</a>
+    <nav><a id="back-link" href="/#/home">智能体管理</a><a id="music-link" href="/music-library/">音乐库</a><span>相机监控</span></nav>
+  </header>
+  <main>
+    <section class="heading"><div><p class="eyebrow">设备画面与实时语音</p><h1>相机监控</h1><p>选择当前账号已绑定且在线的设备。设备空闲时才能开始；结束后会恢复正常语音模式。</p></div><a id="role-link" class="button secondary" href="/#/home">返回角色配置</a></section>
+    <section id="login" class="card hidden"><h2>请先登录智控台</h2><p>监控只对当前账号已绑定的设备开放。</p><a href="/#/login" class="button">前往登录</a></section>
+    <section id="content" class="hidden">
+      <div class="toolbar card"><label for="device">设备</label><select id="device"></select><button id="refresh" class="button secondary">刷新</button><button id="start" class="button">打开监控</button><button id="stop" class="button danger" disabled>结束监控</button></div>
+      <section class="video-card"><div class="screen"><img id="frame" alt="设备相机实时画面" class="hidden"><div id="placeholder">等待设备画面</div><span id="live" class="live hidden">● 监控中</span></div><div class="caption"><strong id="status" role="status" aria-live="polite">正在读取设备…</strong><span><span id="frame-rate"></span><span id="frame-age"></span></span></div></section>
+      <section class="card audio-card"><div><h2>实时语音</h2><p>开启电脑声音可收听设备麦克风；打开电脑麦克风并允许访问后，可向设备说话。</p></div><div class="audio-actions"><button id="speaker" class="button secondary" disabled>打开电脑声音</button><button id="microphone" class="button secondary" disabled>打开电脑麦克风</button><span id="audio-status" role="status" aria-live="polite">尚未连接</span></div></section>
+      <p class="note">画面缓冲约半秒以减少网络抖动，播放帧率随实际接收速度调整。画面仅在监控期间传输，不保存到音乐库。设备播放音频、采集对话音频、响铃或本地预览时会拒绝监控。</p>
+    </section>
+  </main>
+</body>
+</html>

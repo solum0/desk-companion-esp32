@@ -1,0 +1,191 @@
+menu "Desk Companion Startup"
+    config DESK_COMPANION_OTA_CHECK_INTERVAL_SECONDS
+        int "OTA manifest check interval (seconds)"
+        range 60 86400
+        default 21600
+
+    config DESK_COMPANION_OTA_DOWNLOAD_TIMEOUT_SECONDS
+        int "OTA download and verification deadline (seconds)"
+        range 30 600
+        default 180
+
+    config DESK_COMPANION_SELF_TEST_AFTER_OTA
+        bool "Run hardware self-test after OTA and Wi-Fi connection"
+        default y
+        help
+            Only an OTA image pending confirmation runs the local checks.
+            Connect Wi-Fi first, then check before starting voice services.
+            Normal reboots skip the checks. Results are reported to the server.
+
+    config DESK_COMPANION_OTA_BOOT_WIFI_TIMEOUT_SECONDS
+        int "Wait for Wi-Fi before OTA verification (seconds)"
+        range 30 600
+        default 120
+
+    config DESK_COMPANION_SELF_TEST_INJECT_CAMERA_FAILURE
+        bool "Simulate a missing OV3660 in the boot self-test"
+        depends on DESK_COMPANION_SELF_TEST_AFTER_OTA
+        default n
+        help
+            Test the failure page and continuation using a clearly labelled
+            simulated fault. Keep disabled for actual hardware verification.
+
+    config DESK_COMPANION_LCD_DIAGNOSTIC
+        bool "Log LCD DMA completion and LVGL refresh timings"
+        default n
+        help
+            Count completed full-screen transfers from the SPI DMA callback,
+            and report LVGL handler, work/wait stages, per-chunk transfer,
+            in-frame gaps and completed-frame intervals every two seconds.
+            This does not measure physical panel scan-out or tearing.
+            Keep disabled for normal use to avoid diagnostic overhead.
+
+    config DESK_COMPANION_CAMERA_CAPTURE_DIAGNOSTIC
+        bool "Measure OV3660 capture before preview (32 seconds)"
+        default n
+        help
+            Read back sensor output/window registers, drain frames for 2
+            seconds, then measure capture for 30 seconds without conversion
+            or display submission. Preview resumes automatically afterward.
+            This is a diagnostic mode; keep disabled for normal use.
+
+    config DESK_COMPANION_CAMERA_MONITOR_DIAGNOSTIC
+        bool "Measure JPEG capture and cached-frame upload before monitoring"
+        default n
+        help
+            On monitor start, measure capture for 30 seconds after 2 seconds
+            of warmup, then stop the camera and upload a cached JPEG for
+            30 seconds without pacing. Live monitoring resumes afterward.
+            Monitor audio stays active. Keep disabled for normal use.
+
+    config DESK_COMPANION_CAMERA_MONITOR_COPY_FRAME
+        bool "Copy monitor JPEGs to a PSRAM frame pool before upload"
+        default n
+        help
+            Return camera buffers immediately after copying the JPEG to a
+            three-slot application pool. Keeps only the latest queued frame
+            and protects the sending frame. Uses 384 KiB of PSRAM while
+            monitoring. Measure delivered FPS before enabling by default.
+
+    config DESK_COMPANION_CAMERA_AUTO_OPEN
+        bool "Open camera preview automatically after boot"
+        default n
+        help
+            Enter the camera preview as soon as the application service
+            starts. The existing camera request stops audio before capture;
+            the back button restores the normal status screen and audio.
+
+    config DESK_COMPANION_CAMERA_FAST_RGB565
+        bool "OV3660 faster RGB565 preview clock"
+        default n
+        help
+            Select a faster OV3660 SYSCLK/PCLK pair at 20 MHz XCLK,
+            preserving the QVGA clock ratio and sensor readout window.
+            If capture times out, restart with the driver default clocks.
+            Automatic exposure and white balance remain enabled. Disable
+            to use the driver default. This experimental mode adds DMA
+            load and can drop frames; measure capture and preview separately.
+
+    choice DESK_COMPANION_CAMERA_FAST_CLOCK
+        prompt "OV3660 RGB565 clock pair"
+        depends on DESK_COMPANION_CAMERA_FAST_RGB565
+        default DESK_COMPANION_CAMERA_CLOCK_40
+        help
+            Keep the existing 40/20 MHz setting as the default for older
+            fast-clock configurations. Intermediate settings allow measuring
+            the board's stable capture rate before increasing DMA load further.
+
+        config DESK_COMPANION_CAMERA_CLOCK_25
+            bool "SYSCLK 25 MHz / PCLK 12.5 MHz"
+
+        config DESK_COMPANION_CAMERA_CLOCK_30
+            bool "SYSCLK 30 MHz / PCLK 15 MHz"
+
+        config DESK_COMPANION_CAMERA_CLOCK_35
+            bool "SYSCLK 35 MHz / PCLK 17.5 MHz"
+
+        config DESK_COMPANION_CAMERA_CLOCK_36_25
+            bool "SYSCLK 36.25 MHz / PCLK 18.125 MHz"
+
+        config DESK_COMPANION_CAMERA_CLOCK_37_5
+            bool "SYSCLK 37.5 MHz / PCLK 18.75 MHz"
+
+        config DESK_COMPANION_CAMERA_CLOCK_40
+            bool "SYSCLK 40 MHz / PCLK 20 MHz"
+    endchoice
+
+    config DESK_COMPANION_CAMERA_PCLK_16
+        bool "Use 16 MHz DVP PCLK at 40 MHz OV3660 SYSCLK"
+        depends on DESK_COMPANION_CAMERA_CLOCK_40
+        default n
+        help
+            Keep the 40 MHz sensor frame timing while lowering the RGB565
+            DVP pixel clock from 20 MHz to 16 MHz. Verify frame completeness
+            and delivered frame rate on the actual board.
+
+    config DESK_COMPANION_PLAYBACK_PREBUFFER_MS
+        int "Playback startup prebuffer (ms, 0 disables)"
+        range 0 600
+        default 180
+        help
+            Decode and buffer this much PCM before starting each answer.
+            Short answers start when their end marker arrives. The buffer is
+            allocated in PSRAM. Increasing this value adds startup latency.
+
+    config DESK_COMPANION_PLAYBACK_PREBUFFER_TIMEOUT_MS
+        int "Playback startup prebuffer maximum wait (ms)"
+        range 10 2000
+        default 300
+        help
+            Maximum wait after the first decoded frame, even if incoming
+            packets do not fill the startup prebuffer. This does not rebuffer
+            or conceal later gaps during an answer.
+
+    config DESK_COMPANION_MIC_GAIN
+        int "Microphone PCM gain multiplier"
+        range 1 10
+        default 2
+        help
+            Applied by AFE after echo processing, to wake detection and voice upload.
+
+    config DESK_COMPANION_AEC_REFERENCE_DELAY_MS
+        int "AEC playback reference delay (ms)"
+        range 0 100
+        default 0
+        help
+            Align software playback reference with microphone DMA timestamps.
+            Start at zero; adjust using on-board measurements of the echo path.
+            Does not replace AEC adaptive filtering or compensate amplifier clipping.
+
+    config DESK_COMPANION_VOICE_IDLE_SECONDS
+        int "Return to wake-word standby after no reply (seconds)"
+        range 15 120
+        default 60
+
+    config DESK_COMPANION_FORCE_PROVISIONING
+        bool "Clear saved Wi-Fi and provision on every boot"
+        default n
+        help
+            Enable temporarily when replacing the router. Only Wi-Fi credentials
+            are reset. Disable again after successful provisioning.
+
+    config DESK_COMPANION_WIFI_RETRY_INTERVAL_MS
+        int "Wi-Fi reconnect check interval (ms)"
+        range 1000 60000
+        default 5000
+
+    config DESK_COMPANION_WIFI_STARTUP_MAX_FAILURES
+        int "Startup Wi-Fi failures before BLE provisioning"
+        range 1 100
+        default 20
+        help
+            Count failed connection attempts before the first IP is obtained.
+            At the limit, show the BLE provisioning QR code. Timer ticks do not
+            count as failures. Disconnections after successful startup keep
+            reconnecting without automatically entering provisioning.
+
+    config DESK_COMPANION_XIAOZHI_RETRY_INTERVAL_MS
+        int "Xiaozhi info/start retry interval (ms)"
+        range 1000 60000
+        default 10000
+endmenu

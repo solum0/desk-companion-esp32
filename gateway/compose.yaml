@@ -1,0 +1,65 @@
+name: xiaozhi-hybrid
+services:
+  gateway:
+    build: .
+    restart: unless-stopped
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set PUBLIC_ORIGIN in .env}
+      PUBLIC_MQTT: ${PUBLIC_MQTT:?Set PUBLIC_MQTT in .env}
+      OTA_UPSTREAM: ${OTA_UPSTREAM:-http://xiaozhi-web-1:8002/xiaozhi/ota/}
+      WS_UPSTREAM: ${WS_UPSTREAM:-ws://xiaozhi-voice-1:8000/xiaozhi/v1/}
+      MANAGER_URL: ${MANAGER_URL:-http://web:8002/xiaozhi}
+      GATEWAY_INTERNAL_SECRET: ${GATEWAY_INTERNAL_SECRET:?Run init_env.py}
+      GATEWAY_SERVICE_PASSWORD: ${GATEWAY_SERVICE_PASSWORD:?Run init_env.py}
+    volumes:
+      - credentials:/data
+      - ${FIRMWARE_HOST_DIR:-./releases}:/releases
+      - ${EXPRESSION_HOST_DIR:-./expression-settings}:/emotion-data
+    networks: [bridge, xiaozhi]
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+  broker:
+    image: emqx/emqx:5.8
+    restart: unless-stopped
+    environment:
+      EMQX_LISTENERS__WS__DEFAULT__ENABLE: "false"
+      EMQX_LISTENERS__WSS__DEFAULT__ENABLE: "false"
+      EMQX_LISTENERS__SSL__DEFAULT__ENABLE: "false"
+      EMQX_AUTHENTICATION: >-
+        [{"mechanism":"password_based","backend":"http","method":"post",
+        "url":"http://gateway:8080/internal/mqtt/auth","request_timeout":"5s",
+        "headers":{"content-type":"application/json","authorization":"Bearer ${GATEWAY_INTERNAL_SECRET}"},
+        "body":{"username":"$${username}","password":"$${password}","clientid":"$${clientid}"}}]
+      EMQX_AUTHORIZATION__NO_MATCH: deny
+      EMQX_AUTHORIZATION__DENY_ACTION: disconnect
+      EMQX_AUTHORIZATION__CACHE__ENABLE: "false"
+      EMQX_AUTHORIZATION__SOURCES: >-
+        [{"type":"http","enable":true,"method":"post",
+        "url":"http://gateway:8080/internal/mqtt/acl","request_timeout":"5s",
+        "headers":{"content-type":"application/json","authorization":"Bearer ${GATEWAY_INTERNAL_SECRET}"},
+        "body":{"username":"$${username}","clientid":"$${clientid}","topic":"$${topic}","action":"$${action}","retain":"$${retain}"}}]
+    volumes:
+      - broker-data:/opt/emqx/data
+    networks: [bridge]
+  tls:
+    image: nginx:1.27.5-alpine
+    restart: unless-stopped
+    depends_on: [gateway, broker]
+    ports:
+      - "9443:9443"
+      - "8884:8884"
+    volumes:
+      - ${NGINX_TLS_CONFIG:-./nginx.conf}:/etc/nginx/nginx.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    networks: [bridge]
+volumes:
+  credentials:
+  broker-data:
+networks:
+  bridge:
+  xiaozhi:
+    external: true
+    name: ${XIAOZHI_NETWORK:-xiaozhi_default}

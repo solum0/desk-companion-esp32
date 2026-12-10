@@ -1,0 +1,9 @@
+menu "Application configuration"
+    config PROJECT_INITIAL_BLINK
+        bool "Blink WS2812 at startup"
+        default y
+    config BLINK_PERIOD
+        int "Blink period in milliseconds"
+        range 50 3600000
+        default 1000
+endmenu

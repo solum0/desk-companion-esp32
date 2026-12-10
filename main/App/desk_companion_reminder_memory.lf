@@ -1,0 +1,13 @@
+# 提醒快照仅在普通任务上下文访问，不参与 ISR/DMA。
+# 平台放置由构建清单绑定，纯 C 模型和服务的数据结构保持不变。
+# NVS 工作任务保留内部栈；Flash I/O 仍由 port 复制数据并提交。
+[scheme: desk_reminder_psram]
+entries:
+    bss -> extern_ram
+
+[mapping: desk_reminder_snapshot_memory]
+archive: libmain.a
+entries:
+    if SPIRAM_ALLOW_BSS_SEG_EXTERNAL_MEMORY:
+        desk_companion_reminder:s_store (desk_reminder_psram)
+        desk_companion_reminder:s_work (desk_reminder_psram)

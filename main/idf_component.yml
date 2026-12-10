@@ -1,0 +1,23 @@
+dependencies:
+  idf: '>=5.5'
+  espressif/led_strip: 3.0.1~1
+  espressif/button: 4.1.4
+  espressif/esp32-camera:
+    version: 2.1.7
+    override_path: ../components/espressif__esp32-camera
+  espressif/esp_lvgl_port: 2.7.2
+  espressif/esp_lcd_touch_cst816s: 1.1.2
+  esp-idf-lib/pca9557: 1.0.7
+  esp-idf-lib/i2cdev:
+    version: 2.1.2
+    override_path: ../components/esp-idf-lib__i2cdev
+  lvgl/lvgl: 9.5.0
+  78/xiaozhi-fonts: 2.0.0
+  espressif/esp_xiaozhi:
+    version: 0.1.2
+    override_path: ../components/espressif__esp_xiaozhi
+  espressif/esp_audio_codec: 2.6.2
+  espressif/mcp-c-sdk:
+    version: 2.0.1
+    override_path: ../components/espressif__mcp-c-sdk
+  espressif/esp-sr: 2.5.4

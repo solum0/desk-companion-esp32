@@ -1,0 +1,49 @@
+build/
+build_*/
+tmp/
+sdkconfig
+sdkconfig.old
+
+# 组件管理器下载的依赖由 dependencies.lock 固定；项目修改放在 components/。
+managed_components/
+components/**/.component_hash
+components/**/CHECKSUMS.json
+
+# 本机调试记录、生成产物和工具缓存。
+output/
+.claude/
+.playwright/
+.playwright-cli/
+.workbuddy/
+after-token.yaml
+monitor_state.png
+docx/schematic-review-*.json
+__pycache__/
+*.py[cod]
+*.log
+.venv/
+venv/
+
+# 部署凭据只保留在本机；允许提交不含凭据的示例配置。
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# 本地密钥、运行状态及目标设备配置。
+*.pem
+*.key
+*.pfx
+*.p12
+*.sqlite
+*.sqlite3
+*.db
+*.csv.local
+*.bin
+!main/assets/reminder_cjk.bin
+device-config.csv
+light-registration.json
+binding.txt
+private-light-config/
+gateway/releases/
+gateway/expression-settings/

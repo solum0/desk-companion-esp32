@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>固件管理 · 智控台</title><link rel="stylesheet" href="firmware.css"><script defer src="firmware.js"></script></head>
+<body>
+<header><a class="brand" href="/">◉ 智控台</a><nav><a href="/">智能体管理</a><a href="/music-library/">音乐库</a><a href="/music-library/monitor.html">相机监控</a><a class="active" href="firmware.html" aria-current="page">固件管理</a></nav></header>
+<main>
+<div class="page-heading"><div><p class="eyebrow">设备更新</p><h1>固件管理</h1><p class="lead">上传应用固件，选择设备发布，跟踪升级结果。</p></div><button id="refresh" type="button">刷新数据</button></div>
+<div id="status" role="status" aria-live="polite">正在读取固件与设备…</div>
+<div class="workspace">
+<section class="upload-panel"><div class="section-heading"><h2>1. 上传固件</h2><span class="tag">仅保存</span></div><form id="upload-form"><label class="file-label" for="file"><span class="file-icon">↑</span><strong>选择应用 .bin 文件</strong><span id="file-name">最大 6 MiB，版本从固件自动读取</span></label><input id="file" type="file" accept=".bin" required><label for="note">发布备注 <span class="muted">可选</span></label><textarea id="note" maxlength="500" rows="3" placeholder="例如：改善语音体验、修复显示问题"></textarea><progress id="upload-progress" max="100" value="0" hidden aria-label="上传进度"></progress><button class="primary full" id="upload" type="submit">上传并保存</button><p class="hint">上传不会启动设备升级。发布后，设备在联网检查到新版且空闲时更新。</p></form></section>
+<section class="release-panel"><div class="section-heading"><h2>已上传固件</h2><span id="release-count" class="tag">0 个版本</span></div><div id="releases" class="release-list"><p class="empty">正在加载…</p></div></section>
+</div>
+<section><div class="section-heading"><div><h2>2. 选择升级设备</h2><p class="hint">可选择离线设备。版本以设备最近一次报告为准。</p></div><label class="select-all"><input id="select-all" type="checkbox">全选可升级设备</label></div><div class="table-wrap"><table><thead><tr><th>选择</th><th>设备</th><th>MAC 地址</th><th>最近报告版本</th><th>连接状态</th></tr></thead><tbody id="devices"></tbody></table></div><div class="publish-bar"><div><strong id="publish-summary">先选择固件版本</strong><p class="hint">发布成功表示已安排更新；设备回报后才显示升级成功。</p></div><button id="publish" class="primary" type="button" disabled>发布升级</button></div></section>
+<section><div class="section-heading"><div><h2>3. 发布记录</h2><p class="hint">等待设备检查 → 设备升级 → 收到结果。页面每 15 秒自动刷新。</p></div><span id="publication-count" class="tag">0 次发布</span></div><div id="publications"></div></section>
+<section><div class="section-heading"><div><h2>设备升级结果</h2><p class="hint">包含已有历史报告。下载进度尚未上报，等待状态不代表下载中。</p></div><div class="filters"><select id="result-device" aria-label="筛选结果设备"><option value="">全部设备</option></select><select id="result-status" aria-label="筛选升级状态"><option value="">全部状态</option><option value="success">升级成功</option><option value="failed">升级失败</option><option value="self_test_failed">自检失败</option><option value="rolled_back">已回滚</option></select></div></div><div class="table-wrap"><table><thead><tr><th>设备</th><th>目标版本</th><th>运行版本</th><th>结果</th><th>原因</th><th>更新时间</th></tr></thead><tbody id="results"></tbody></table></div></section>
+</main>
+<dialog id="publish-dialog"><h2>确认发布升级</h2><p id="confirm-version"></p><ul id="confirm-devices"></ul><p class="hint">所选设备在下次联网检查到新版并空闲时升级。撤回可停止后续下发，无法中断已经开始的下载。</p><div class="dialog-actions"><button id="cancel-publish" type="button">取消</button><button id="confirm-publish" class="primary" type="button">确认发布</button></div></dialog>
+</body></html>

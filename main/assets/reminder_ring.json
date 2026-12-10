@@ -1,0 +1,8 @@
+{
+  "source_sha256": "4b56174425ad8a7cf5b2c20cf75268fec4b98633c3edfa603118327d2c6ae74d",
+  "output_sha256": "9c55427e35bd15df8d26b9a57cd45ffeebbcfb52c454b104436993fb92e29d37",
+  "source_format": "s16le stereo 16000 Hz",
+  "output_format": "s16le mono 24000 Hz",
+  "samples": 15360,
+  "seconds": 0.64
+}

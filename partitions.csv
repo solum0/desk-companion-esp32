@@ -1,0 +1,10 @@
+# Name,   Type, SubType,  Offset,   Size,  Flags
+nvs,      data, nvs,      0x9000,  0x4000
+otadata,  data, ota,      0xd000,  0x2000
+phy_init, data, phy,      0xf000,  0x1000
+ota_0,    app,  ota_0,    0x10000,  6M
+ota_1,    app,  ota_1,    ,         6M
+nvs_key,  data, nvs_keys, ,        0x1000
+model,    data, spiffs,   ,        1M
+reminders,data, nvs,      ,        0x6000
+expression,data, 0x40,    ,        2M

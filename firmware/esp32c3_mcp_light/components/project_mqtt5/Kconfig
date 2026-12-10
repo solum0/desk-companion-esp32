@@ -1,0 +1,14 @@
+menu "MQTT 5.0 component"
+    config PROJECT_MQTT_URI
+        string "Broker URI (empty disables MQTT)"
+        default ""
+    config PROJECT_MQTT_USERNAME
+        string "MQTT username"
+        default ""
+    config PROJECT_MQTT_PASSWORD
+        string "MQTT password"
+        default ""
+    config PROJECT_MQTT_TOPIC_PREFIX
+        string "Topic prefix (must not contain + or #)"
+        default "esp32/light"
+endmenu

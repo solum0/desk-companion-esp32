@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>音乐库 · 智控台</title>
+  <link rel="stylesheet" href="/music-library/library.css">
+  <script defer src="/music-library/library.js"></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/#/home"><span class="brand-mark">智</span>智控台</a>
+    <nav><a id="back-link" href="/#/home">智能体管理</a><span class="nav-active">音乐库</span></nav>
+    <span class="header-label">服务器音乐</span>
+  </header>
+  <main>
+    <div class="page-heading"><div><p class="eyebrow">让小智唱给你听</p><h1>音乐库</h1><p class="subtitle">把喜欢的歌曲放在这里，唤醒小智后说“播放歌名”。</p></div><a id="role-link" class="button secondary" href="/#/home">返回智能体管理</a></div>
+    <div id="auth-card" class="notice hidden"><h2>请先登录智控台</h2><p>音乐库使用你已有的智控台账号。</p><a id="login-link" class="button primary" href="/#/login">前往登录</a></div>
+    <div id="library" class="hidden">
+      <section id="role-status" class="notice compact hidden"></section>
+      <section class="overview" aria-label="曲库概况">
+        <div><span class="stat-label">曲库歌曲</span><strong id="song-count">0 <small>首</small></strong></div>
+        <div><span class="stat-label">音乐占用</span><strong id="total-size">0 MB</strong></div>
+        <div><span class="stat-label">存放方式</span><strong class="text-stat">服务器持久保存</strong><span class="stat-note">所有角色共用此音乐库</span></div>
+      </section>
+      <section id="upload-card" class="upload-card hidden">
+        <label id="drop-zone" class="drop-zone" for="file-input"><span class="upload-icon">↑</span><strong>上传你的音乐</strong><span>点击选择文件，或把歌曲拖到这里</span><small>支持 MP3 / WAV，每首最多 50 MB，可多选</small></label>
+        <input id="file-input" type="file" accept=".mp3,.wav,audio/mpeg,audio/wav" multiple hidden>
+        <div id="upload-progress" class="hidden" aria-live="polite"><div class="progress-heading"><span id="upload-label"></span><span id="upload-percent"></span></div><progress id="progress" max="100" value="0"></progress></div>
+      </section>
+      <p id="readonly-note" class="muted hidden">你可以查看和试听歌曲。上传、重命名和删除由管理员操作。</p>
+      <section class="songs-card">
+        <div class="list-toolbar"><div class="tabs"><button id="songs-tab" class="tab active">全部歌曲</button><button id="trash-tab" class="tab hidden">回收站</button></div><div class="list-actions"><input id="search" type="search" placeholder="搜索歌曲名" aria-label="搜索歌曲名"><button id="refresh" class="button secondary">刷新</button></div></div>
+        <p id="trash-note" class="list-note hidden">删除的歌曲保存在这里，可随时恢复；不会被小智播放。</p>
+        <div id="songs-list" aria-live="polite"></div>
+      </section>
+      <section id="player-card" class="player-card hidden"><div><span id="player-status" class="stat-label" role="status" aria-live="polite">正在试听</span><strong id="playing-title"></strong></div><audio id="player" controls preload="metadata"></audio><button id="close-player" class="icon-button" aria-label="关闭试听">×</button></section>
+      <p class="footer-note">上传或改名后，下次点歌即可读取。若角色还未开启音乐播放，请在角色配置的功能中添加“服务器音乐播放”。</p>
+    </div>
+  </main>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <dialog id="rename-dialog"><form id="rename-form"><h2>重命名歌曲</h2><p>歌名越清晰，小智越容易找到。</p><label for="rename-input">歌曲文件名</label><input id="rename-input" required maxlength="100"><p class="muted">保留原来的文件扩展名。</p><div class="dialog-actions"><button type="button" id="cancel-rename" class="button secondary">取消</button><button type="submit" class="button primary">保存</button></div></form></dialog>
+  <dialog id="delete-dialog"><h2>移入回收站？</h2><p id="delete-name"></p><p class="muted">移出后，小智将不再点播这首歌。你可以在回收站恢复。</p><div class="dialog-actions"><button id="cancel-delete" class="button secondary">取消</button><button id="confirm-delete" class="button danger">移入回收站</button></div></dialog>
+</body>
+</html>

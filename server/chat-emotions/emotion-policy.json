@@ -1,0 +1,9 @@
+{
+  "enabled": true,
+  "default": "neutral",
+  "allowed": [
+    "neutral", "happy", "laughing", "funny", "sad", "angry", "crying",
+    "loving", "embarrassed", "surprised", "shocked", "thinking", "winking",
+    "cool", "relaxed", "delicious", "kissy", "confident", "sleepy", "silly", "confused"
+  ]
+}

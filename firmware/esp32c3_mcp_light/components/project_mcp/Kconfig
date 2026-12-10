@@ -1,0 +1,14 @@
+menu "MCP component"
+    config PROJECT_MCP_ENABLED
+        bool "Enable local MCP HTTP server"
+        default y
+    config PROJECT_MCP_PORT
+        int "MCP HTTP port"
+        range 1024 65535
+        default 8080
+    config PROJECT_MCP_ALLOWED_ORIGIN
+        string "Allowed browser Origin (empty rejects browser Origin)"
+        default ""
+        help
+            Exact Origin match. Native MCP clients normally do not send Origin.
+endmenu
